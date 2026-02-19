@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+{% if current_user.role in ['Admin', 'Staff'] %}
+  <a class="button" href="{{ url_for('product_new') }}">Add Product</a>
+{% endif %}
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>HS Code</th>
+      <th>Unit</th>
+      <th>Rate</th>
+      {% if current_user.role == 'Admin' %}<th>Actions</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.hs_code.code if p.hs_code else '' }}</td>
+      <td>{{ p.unit }}</td>
+      <td>{{ p.rate }}</td>
+      {% if current_user.role == 'Admin' %}
+      <td>
+        <form method="post" action="{{ url_for('product_delete', product_id=p.id) }}" onsubmit="return confirm('Delete product?')">
+          <button type="submit" class="link">Delete</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No products yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

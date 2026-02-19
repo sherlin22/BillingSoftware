@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ports</h1>
+<form method="post" class="form inline">
+  <input type="text" name="name" placeholder="Port name" required>
+  <button type="submit">Add</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in ports %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>
+        <form method="post" action="{{ url_for('port_delete', port_id=p.id) }}" onsubmit="return confirm('Delete port?')">
+          <button type="submit" class="link">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">No ports yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

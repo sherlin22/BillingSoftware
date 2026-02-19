@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="card">
+    <h2>Quick Actions</h2>
+    <a class="button" href="{{ url_for('invoice_new') }}">Create Invoice</a>
+    <a class="button" href="{{ url_for('customer_new') }}">Add Customer</a>
+    <a class="button" href="{{ url_for('product_new') }}">Add Product</a>
+  </div>
+  <div class="card">
+    <h2>Recent Invoices</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Type</th>
+          <th>Buyer</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in invoices %}
+        <tr>
+          <td><a href="{{ url_for('invoice_view', invoice_id=inv.id) }}">{{ inv.number }}</a></td>
+          <td>{{ inv.invoice_type }}</td>
+          <td>{{ inv.customer.name }}</td>
+          <td>{{ inv.invoice_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No invoices yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

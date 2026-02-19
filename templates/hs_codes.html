@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>HS Codes</h1>
+<form method="post" class="form inline">
+  <input type="text" name="code" placeholder="HS Code" required>
+  <input type="text" name="description" placeholder="Description" required>
+  <button type="submit">Add</button>
+</form>
+<table>
+  <thead><tr><th>Code</th><th>Description</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for hs in hs_codes %}
+    <tr>
+      <td>{{ hs.code }}</td>
+      <td>{{ hs.description }}</td>
+      <td>
+        <form method="post" action="{{ url_for('hs_code_delete', code_id=hs.id) }}" onsubmit="return confirm('Delete HS code?')">
+          <button type="submit" class="link">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No HS codes yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

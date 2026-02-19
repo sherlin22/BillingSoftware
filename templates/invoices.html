@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Invoices</h1>
+{% if current_user.role in ['Admin', 'Staff'] %}
+  <a class="button" href="{{ url_for('invoice_new') }}">Create Invoice</a>
+{% endif %}
+<table>
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Type</th>
+      <th>Buyer</th>
+      <th>Date</th>
+      <th>Currency</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for inv in invoices %}
+    <tr>
+      <td><a href="{{ url_for('invoice_view', invoice_id=inv.id) }}">{{ inv.number }}</a></td>
+      <td>{{ inv.invoice_type }}</td>
+      <td>{{ inv.customer.name }}</td>
+      <td>{{ inv.invoice_date }}</td>
+      <td>{{ inv.currency }}</td>
+      <td>
+        <a class="link" href="{{ url_for('invoice_pdf', invoice_id=inv.id) }}">PDF</a>
+        {% if current_user.role == 'Admin' %}
+          <form method="post" action="{{ url_for('invoice_delete', invoice_id=inv.id) }}" onsubmit="return confirm('Delete invoice?')">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No invoices yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

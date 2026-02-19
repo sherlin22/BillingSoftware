@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<p class="muted">Totals are shown in INR. USD invoices are converted using the stored exchange rate.</p>
+<div class="grid">
+  <div class="card">
+    <h2>Monthly Export</h2>
+    <a class="link" href="{{ url_for('reports', format='csv', type='monthly') }}">CSV</a>
+    <table>
+      <thead><tr><th>Month</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for row in monthly %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] or 0 }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Buyer-wise</h2>
+    <a class="link" href="{{ url_for('reports', format='csv', type='buyer') }}">CSV</a>
+    <table>
+      <thead><tr><th>Buyer</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for row in buyer %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] or 0 }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Country-wise</h2>
+    <a class="link" href="{{ url_for('reports', format='csv', type='country') }}">CSV</a>
+    <table>
+      <thead><tr><th>Country</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for row in country %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] or 0 }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>HS Code Summary</h2>
+    <a class="link" href="{{ url_for('reports', format='csv', type='hs') }}">CSV</a>
+    <table>
+      <thead><tr><th>HS Code</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for row in hs_summary %}
+        <tr><td>{{ row[0] }}</td><td>{{ row[1] or 0 }}</td></tr>
+        {% else %}
+        <tr><td colspan="2">No data</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add User</h1>
+<form method="post" class="form">
+  <label>Username</label>
+  <input type="text" name="username" required>
+  <label>Password</label>
+  <input type="password" name="password" required>
+  <label>Role</label>
+  <select name="role">
+    <option value="Admin">Admin</option>
+    <option value="Staff" selected>Staff</option>
+    <option value="Viewer">Viewer</option>
+  </select>
+  <button type="submit">Save</button>
+  <a class="button ghost" href="{{ url_for('users') }}">Cancel</a>
+</form>
+{% endblock %}

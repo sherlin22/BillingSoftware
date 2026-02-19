@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Invoice</h1>
+<form method="post" class="form" id="invoice-form">
+  <div class="grid">
+    <div>
+      <label>Invoice No</label>
+      <input type="text" value="{{ invoice_number }}" disabled>
+    </div>
+    <div>
+      <label>Invoice Date</label>
+      <input type="date" name="invoice_date" value="{{ today }}" required>
+    </div>
+    <div>
+      <label>Invoice Type</label>
+      <select name="invoice_type" required>
+        <option value="Proforma">Proforma</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Export">Export</option>
+        <option value="Import Purchase">Import Purchase</option>
+      </select>
+    </div>
+    <div>
+      <label>Buyer</label>
+      <select name="customer_id" required>
+        {% for c in customers %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>Currency</label>
+      <select name="currency">
+        <option value="INR">INR</option>
+        <option value="USD">USD</option>
+      </select>
+    </div>
+    <div>
+      <label>USD to INR Rate</label>
+      <input type="number" name="exchange_rate" step="0.0001" value="{{ default_exchange_rate }}">
+    </div>
+  </div>
+
+  <h2>Items</h2>
+  <table id="items-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>HS Code</th>
+        <th>Qty</th>
+        <th>Unit</th>
+        <th>Rate</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <select name="product_select" class="product-select">
+            <option value="">Custom</option>
+            {% for p in products %}
+            <option value="{{ p.name }}" data-hs="{{ p.hs_code.code if p.hs_code else '' }}" data-unit="{{ p.unit }}" data-rate="{{ p.rate }}">{{ p.name }}</option>
+            {% endfor %}
+          </select>
+          <input type="text" name="product_name" placeholder="Product name" required>
+        </td>
+        <td><input type="text" name="hs_code"></td>
+        <td><input type="number" name="quantity" step="0.001" value="0"></td>
+        <td><input type="text" name="unit" value="KG"></td>
+        <td><input type="number" name="rate" step="0.01" value="0"></td>
+        <td><button type="button" class="link remove-row">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <button type="button" class="button ghost" id="add-row">Add Row</button>
+
+  <h2>Charges</h2>
+  <div class="grid">
+    <div>
+      <label>Freight</label>
+      <input type="number" name="freight" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Insurance</label>
+      <input type="number" name="insurance" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Packing</label>
+      <input type="number" name="packing" step="0.01" value="0">
+    </div>
+    <div>
+      <label>Discount</label>
+      <input type="number" name="discount" step="0.01" value="0">
+    </div>
+  </div>
+
+  <label>Notes</label>
+  <textarea name="notes"></textarea>
+
+  <button type="submit">Create Invoice</button>
+  <a class="button ghost" href="{{ url_for('invoices') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Countries</h1>
+<form method="post" class="form inline">
+  <input type="text" name="name" placeholder="Country name" required>
+  <button type="submit">Add</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for c in countries %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>
+        <form method="post" action="{{ url_for('country_delete', country_id=c.id) }}" onsubmit="return confirm('Delete country?')">
+          <button type="submit" class="link">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">No countries yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

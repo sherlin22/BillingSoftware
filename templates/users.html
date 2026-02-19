@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Users</h1>
+<a class="button" href="{{ url_for('user_new') }}">Add User</a>
+<table>
+  <thead>
+    <tr>
+      <th>Username</th>
+      <th>Role</th>
+      <th>Created</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.username }}</td>
+      <td>{{ user.role }}</td>
+      <td>{{ user.created_at.date() }}</td>
+      <td>
+        <form method="post" action="{{ url_for('user_delete', user_id=user.id) }}" onsubmit="return confirm('Delete user?')">
+          <button type="submit" class="link">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Customer</h1>
+<form method="post" class="form">
+  <label>Name</label>
+  <input type="text" name="name" required>
+  <label>Address</label>
+  <textarea name="address" required></textarea>
+  <label>Country</label>
+  <select name="country_id">
+    <option value="">Select</option>
+    {% for c in countries %}
+    <option value="{{ c.id }}">{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <label>Port</label>
+  <select name="port_id">
+    <option value="">Select</option>
+    {% for p in ports %}
+    <option value="{{ p.id }}">{{ p.name }}</option>
+    {% endfor %}
+  </select>
+  <label>GSTIN</label>
+  <input type="text" name="gstin">
+  <label>Email</label>
+  <input type="email" name="email">
+  <label>Phone</label>
+  <input type="text" name="phone">
+  <button type="submit">Save</button>
+  <a class="button ghost" href="{{ url_for('customers') }}">Cancel</a>
+</form>
+{% endblock %}

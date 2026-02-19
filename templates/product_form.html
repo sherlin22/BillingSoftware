@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add Product</h1>
+<form method="post" class="form">
+  <label>Name</label>
+  <input type="text" name="name" required>
+  <label>HS Code</label>
+  <select name="hs_code_id">
+    <option value="">Select</option>
+    {% for hs in hs_codes %}
+    <option value="{{ hs.id }}">{{ hs.code }} - {{ hs.description }}</option>
+    {% endfor %}
+  </select>
+  <label>Unit</label>
+  <input type="text" name="unit" value="KG">
+  <label>Rate</label>
+  <input type="number" name="rate" step="0.01" value="0">
+  <button type="submit">Save</button>
+  <a class="button ghost" href="{{ url_for('products') }}">Cancel</a>
+</form>
+{% endblock %}

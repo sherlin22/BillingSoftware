@@ -1,0 +1,141 @@
+:root {
+  --bg: #f5f4f0;
+  --card: #ffffff;
+  --ink: #1f1f1f;
+  --accent: #0b4f6c;
+  --accent-2: #e36414;
+  --border: #d9d4c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+  background: radial-gradient(circle at top left, #ffffff 0%, var(--bg) 60%);
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.brand-title { font-weight: 700; font-size: 18px; }
+.brand-sub { font-size: 12px; opacity: 0.8; }
+
+.user { display: flex; gap: 16px; align-items: center; }
+
+.nav {
+  display: flex;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #08384f;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  padding: 24px;
+}
+
+h1 { margin-top: 0; }
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+}
+
+.card.narrow { max-width: 420px; }
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: var(--card);
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+form.form {
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+
+form.inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+textarea { min-height: 80px; }
+
+button, .button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--accent-2);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.flash { margin-bottom: 12px; }
+.flash-error { color: #a30000; }
+.flash-success { color: #0a6d34; }
+
+.muted { color: #666; font-size: 12px; }
+
+@media (max-width: 720px) {
+  .nav { flex-wrap: wrap; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
